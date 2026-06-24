@@ -1,0 +1,136 @@
+import React, { useState } from "react";
+
+function App() {
+  const students = [
+    { id: 1, name: "Uzma Parveen" },
+    { id: 2, name: "Zunera Firdous" },
+    { id: 3, name: "Tasleem Banu" },
+    { id: 4, name: "Nasiya" }
+  ];
+
+  const [attendance, setAttendance] = useState({});
+  const [batch, setBatch] = useState("Batch A");
+  const [date, setDate] = useState("");
+
+  const markAttendance = (id, status) => {
+    setAttendance({
+      ...attendance,
+      [id]: status
+    });
+  };
+
+  const presentCount = Object.values(attendance).filter(
+    (status) => status === "Present"
+  ).length;
+
+  const percentage = ((presentCount / students.length) * 100).toFixed(0);
+
+  return (
+    <div
+      style={{
+        maxWidth: "900px",
+        margin: "20px auto",
+        padding: "20px",
+        fontFamily: "Arial"
+      }}
+    >
+      <h1 style={{ textAlign: "center", color: "#333" }}>
+        Trainer Session Attendance Dashboard
+      </h1>
+
+      <div
+        style={{
+          display: "flex",
+          gap: "10px",
+          marginBottom: "20px"
+        }}
+      >
+        <select
+          value={batch}
+          onChange={(e) => setBatch(e.target.value)}
+          style={{ padding: "8px" }}
+        >
+          <option>Batch A</option>
+          <option>Batch B</option>
+          <option>Batch C</option>
+        </select>
+
+        <input
+          type="date"
+          value={date}
+          onChange={(e) => setDate(e.target.value)}
+          style={{ padding: "8px" }}
+        />
+      </div>
+
+      <h3>{batch}</h3>
+      <p>Date: {date}</p>
+
+      {students.map((student) => (
+        <div
+          key={student.id}
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            background: "#f4f4f4",
+            padding: "12px",
+            marginBottom: "10px",
+            borderRadius: "8px"
+          }}
+        >
+          <span>{student.name}</span>
+
+          <div>
+            <button
+              onClick={() => markAttendance(student.id, "Present")}
+              style={{
+                background: "green",
+                color: "white",
+                border: "none",
+                padding: "8px 12px",
+                marginRight: "5px",
+                borderRadius: "5px",
+                cursor: "pointer"
+              }}
+            >
+              Present
+            </button>
+
+            <button
+              onClick={() => markAttendance(student.id, "Absent")}
+              style={{
+                background: "red",
+                color: "white",
+                border: "none",
+                padding: "8px 12px",
+                borderRadius: "5px",
+                cursor: "pointer"
+              }}
+            >
+              Absent
+            </button>
+          </div>
+
+          <span>{attendance[student.id] || "Not Marked"}</span>
+        </div>
+      ))}
+
+      <div
+        style={{
+          marginTop: "20px",
+          padding: "15px",
+          background: "#e8f5e9",
+          borderRadius: "8px"
+        }}
+      >
+        <h2>Attendance Summary</h2>
+        <p>Total Students: {students.length}</p>
+        <p>Present Students: {presentCount}</p>
+        <p>Attendance Percentage: {percentage}%</p>
+      </div>
+    </div>
+  );
+}
+
+export default App;
